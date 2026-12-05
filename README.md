@@ -129,7 +129,6 @@ included for convenience; re-export from the SCAD if you change parameters.
 |------|------|
 | `base_upward_leds.stl` | Main enclosure base |
 | `lid_upward_leds.stl` | Lid with LED holes and bin guides |
-| `letter_B.stl` … `letter_Y.stl` | Push-fit letters for front face (B I N D A Y) |
 
 ### Key dimensions
 

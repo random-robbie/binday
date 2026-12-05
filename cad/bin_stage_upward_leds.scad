@@ -45,12 +45,6 @@ esp_length    = 30;   // 26 mm PCB + 4 mm component clearance
 esp_surround_h = 9;   // height of locating surround walls
 esp_wall       = 2.5; // surround wall thickness
 
-// Letter dimensions for front face
-letter_height       = 20;
-letter_pin_diameter = 2.8;
-letter_pin_length   = 8;
-letter_hole_diameter = 3;
-
 // Cable management
 cable_channel_width = 10;
 cable_channel_depth = 5;
@@ -109,27 +103,6 @@ module stage_base() {
             cube([stage_width - 2*wall_thickness,
                   stage_depth - 2*wall_thickness,
                   base_height + 1]);
-
-        // Letter mounting holes on front face — raised to match new height
-        letter_positions = [
-            stage_width * 0.15,   // B
-            stage_width * 0.25,   // I
-            stage_width * 0.35,   // N
-            stage_width * 0.55,   // D
-            stage_width * 0.65,   // A
-            stage_width * 0.75    // Y
-        ];
-
-        for (x = letter_positions) {
-            translate([x - 5, -0.1, base_height * 0.5])
-                rotate([-90, 0, 0])
-                    cylinder(d=letter_hole_diameter,
-                             h=wall_thickness + letter_pin_length, $fn=20);
-            translate([x + 5, -0.1, base_height * 0.5])
-                rotate([-90, 0, 0])
-                    cylinder(d=letter_hole_diameter,
-                             h=wall_thickness + letter_pin_length, $fn=20);
-        }
 
         // Cable channels in floor: LED 1 → centre
         translate([led1_x_pos - cable_channel_width/2, led1_y_pos, 0])
@@ -288,75 +261,6 @@ module stage_lid() {
                 }
             }
         }
-    }
-}
-
-
-// ============================================
-// LETTER MODULES
-// ============================================
-module letter_B() {
-    union() {
-        difference() {
-            cube([15, 4, 20]);
-            translate([4, -0.1, 3])  cube([7, 4.2, 4]);
-            translate([4, -0.1, 10]) cube([7, 4.2, 4]);
-        }
-        translate([2, 0, 0]) cube([3, 4, 20]);
-        translate([4,  4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-        translate([11, 4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-    }
-}
-
-module letter_I() {
-    union() {
-        translate([2, 0, 0]) cube([4, 4, 20]);
-        cube([8, 4, 3]);
-        translate([0, 0, 17]) cube([8, 4, 3]);
-        translate([2, 4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-        translate([6, 4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-    }
-}
-
-module letter_N() {
-    union() {
-        cube([3, 4, 20]);
-        translate([12, 0, 0]) cube([3, 4, 20]);
-        translate([3, 0, 0]) rotate([0, 30, 0]) cube([3, 4, 24]);
-        translate([4,  4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-        translate([11, 4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-    }
-}
-
-module letter_D() {
-    union() {
-        difference() {
-            cube([15, 4, 20]);
-            translate([4, -0.1, 3]) cube([8, 4.2, 14]);
-        }
-        translate([2, 0, 0]) cube([3, 4, 20]);
-        translate([4,  4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-        translate([11, 4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-    }
-}
-
-module letter_A() {
-    union() {
-        translate([2,  0, 0]) rotate([0, -15, 0]) cube([3, 4, 22]);
-        translate([10, 0, 0]) rotate([0,  15, 0]) cube([3, 4, 22]);
-        translate([3, 0, 8]) cube([9, 4, 3]);
-        translate([4,  4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-        translate([11, 4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-    }
-}
-
-module letter_Y() {
-    union() {
-        translate([2,  0, 10]) rotate([0, -20, 0]) cube([3, 4, 12]);
-        translate([10, 0, 10]) rotate([0,  20, 0]) cube([3, 4, 12]);
-        translate([5.5, 0, 0]) cube([3, 4, 12]);
-        translate([4,  4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
-        translate([11, 4, 10]) rotate([-90,0,0]) cylinder(d=2.8, h=8, $fn=20);
     }
 }
 
