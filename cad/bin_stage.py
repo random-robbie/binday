@@ -181,14 +181,21 @@ def bin_stage():
     stage = stage - recycle_icon(1.4).move(
                 bd.Location((LED2_X, 50, icon_z)))
 
-    # ── Top surface: bin position guides (2 mm raised rails) ─────────────────
+    # ── Top surface: bin position guides (raised rails) ──────────────────────
+    # Start 1 mm below the top face so each piece overlaps the top-plate solid
+    # → forces a true Boolean union rather than a coincident-face touch.
+    # Net result: 2 mm visible above the top face, 1 mm embedded inside.
+    GZ = STAGE_H - 1    # guide base z (1 mm into top plate)
+    GH = 3              # guide height (1 mm inside + 2 mm above top face)
     for x0 in [20, 20 + BIN_W + BIN_SP]:
+        # Side rails — full depth of bin minus front/back stub overlap
         for xw in [0, BIN_W - 2]:
-            stage = stage + bd.Box(2, BIN_D - 20, 2, align=MIN3).move(
-                        bd.Location((x0 + xw, 10, STAGE_H)))
+            stage = stage + bd.Box(2, BIN_D, GH, align=MIN3).move(
+                        bd.Location((x0 + xw, 8, GZ)))
+        # Front and back stops
         for yv in [8, BIN_D + 8]:
-            stage = stage + bd.Box(BIN_W, 2, 2, align=MIN3).move(
-                        bd.Location((x0, yv, STAGE_H)))
+            stage = stage + bd.Box(BIN_W, 2, GH, align=MIN3).move(
+                        bd.Location((x0, yv, GZ)))
 
     # ── Underside: LED holders (hanging from top plate) ───────────────────────
     # Shift 1 mm above the cavity ceiling so the top of each holder overlaps
